@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Navbar from "./navbar";
 
 /* ──────────────────────── SEO ──────────────────────── */
@@ -75,67 +76,70 @@ function ArrowRight() {
 
 function Hero() {
   return (
-    <section className="relative h-svh min-h-[560px] flex flex-col justify-end overflow-hidden">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero.jpg"
-        alt="Vista panoramica della Pensiunea Victoria a Sâmbăta de Sus, Transilvania"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+    <section className="px-3 pb-6 pt-3 sm:px-5 sm:pb-8 sm:pt-5 lg:px-6 lg:pb-10 lg:pt-6">
+      <div className="mx-auto max-w-[1480px]">
+        <div className="relative min-h-[88vh] overflow-hidden rounded-[28px] sm:rounded-[34px] lg:min-h-[92vh] lg:rounded-[40px]">
+          <Navbar />
 
-      <div className="absolute inset-0 bg-[#1A1A18]/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A18]/75 via-[#1A1A18]/15 to-transparent" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero.jpg"
+            alt="Vista panoramica della Pensiunea Victoria a Sâmbăta de Sus, Transilvania"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-20 sm:px-6 lg:px-12 lg:pb-32">
-        <div className="flex items-center gap-4 mb-8">
-          <div aria-hidden="true" className="h-px w-8 bg-white/40" />
-          <span className="text-[11px] tracking-[0.35em] uppercase text-white/70 font-light">
-            Sâmbăta de Sus&ensp;·&ensp;Transilvania&ensp;·&ensp;Romania
-          </span>
-        </div>
+          <div className="absolute inset-0 bg-[#151613]/26" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.18),transparent_28%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,12,10,0.16)_0%,rgba(11,12,10,0.08)_22%,rgba(11,12,10,0.12)_42%,rgba(11,12,10,0.58)_78%,rgba(11,12,10,0.82)_100%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(180deg,transparent,rgba(10,11,9,0.75))]" />
 
-        <h1 className="font-serif text-[clamp(2.5rem,6.5vw,5.5rem)] leading-[1.05] tracking-[-0.01em] text-white max-w-4xl">
-          Hotel in Transilvania
-          <br />
-          <span className="italic font-normal">tra i Monti Făgăraș</span>
-        </h1>
+          <div className="relative z-20 flex min-h-[88vh] flex-col justify-end px-5 pb-8 pt-28 sm:px-7 sm:pb-10 sm:pt-32 md:px-8 lg:min-h-[92vh] lg:px-10 lg:pb-12 lg:pt-36 xl:px-14 xl:pb-14">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8 xl:gap-10">
+              <div className="lg:col-span-7 xl:col-span-8">
+                <div className="flex items-center gap-4">
+                  <span
+                    aria-hidden="true"
+                    className="h-px w-10 bg-[#F5F0EA]/34"
+                  />
+                  <span className="text-[10px] font-light uppercase tracking-[0.34em] text-[#F5F0EA]/72 sm:text-[11px]">
+                    Nature Stay in Transylvania
+                  </span>
+                </div>
 
-        <p className="mt-7 max-w-lg text-[15px] leading-[1.9] text-white/75 lg:text-base">
-          Pensiunea Victoria è il luogo ideale per chi cerca natura, relax e una
-          base accogliente per esplorare Sâmbăta de Sus e i dintorni.
-        </p>
+                <h1 className="mt-6 max-w-[8.8ch] font-serif text-[clamp(3rem,8.2vw,7.4rem)] leading-[0.92] tracking-[-0.04em] text-[#F8F4EE] sm:max-w-[9.5ch] lg:mt-8">
+                  A mountain stay shaped by nature and quiet
+                </h1>
+              </div>
 
-        <div className="mt-8 sm:mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <a
-            href="#contatti"
-            className="group inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-white text-[#1A1A18] px-6 py-3.5 sm:px-8 sm:py-4 text-[12px] tracking-[0.2em] uppercase font-medium hover:bg-[#F5F0EA] transition-colors"
-          >
-            Prenota ora
-            <span className="transition-transform group-hover:translate-x-1">
-              <ArrowRight />
-            </span>
-          </a>
-          <a
-            href="https://wa.me/40000000000"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 w-full sm:w-auto border border-white/30 text-white px-6 py-3.5 sm:px-8 sm:py-4 text-[12px] tracking-[0.2em] uppercase font-light hover:bg-white/10 transition-colors"
-          >
-            Scrivici su WhatsApp
-          </a>
-        </div>
-      </div>
+              <div className="lg:col-span-5 xl:col-span-4 lg:justify-self-end">
+                <div className="max-w-md lg:ml-auto lg:text-left">
+                  <p className="text-[14px] leading-[1.9] text-[#F5F0EA]/78 sm:text-[15px] lg:max-w-[24rem]">
+                    Pensiunea Victoria, a Sâmbăta de Sus, accoglie chi desidera
+                    vivere la Transilvania tra montagne, boschi quieti e giornate
+                    all&apos;aria aperta.
+                  </p>
 
-      {/* Scroll hint */}
-      <div
-        aria-hidden="true"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
-      >
-        <span className="text-[9px] tracking-[0.35em] uppercase text-white/35 font-light">
-          Scopri
-        </span>
-        <div className="relative h-12 w-px overflow-hidden">
-          <div className="absolute inset-0 w-full bg-white/50 animate-scroll-line" />
+                  <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-8 lg:justify-start">
+                    <a
+                      href="#camere"
+                      className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#F8F4EE] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.24em] text-[#171815] transition-all duration-300 hover:bg-white"
+                    >
+                      Scopri le camere
+                      <span className="transition-transform duration-300 group-hover:translate-x-1">
+                        <ArrowRight />
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-10 flex items-center justify-between gap-6 border-t border-white/10 pt-5 text-[10px] uppercase tracking-[0.3em] text-[#F5F0EA]/48 sm:mt-12">
+              <span>Sâmbăta de Sus</span>
+              <span className="hidden sm:inline">Romania</span>
+              <span>Monti Făgăraș</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -148,54 +152,45 @@ function Hero() {
 
 function Story() {
   return (
-    <section id="storia" className="py-16 sm:py-28 lg:py-44">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
-        <SectionLabel>La nostra struttura</SectionLabel>
+    <section id="storia" className="bg-[#F5F0EA] pb-20 pt-8 sm:pb-24 sm:pt-14 lg:pb-24 lg:pt-20 xl:pb-28 xl:pt-20">
+      <div className="mx-auto max-w-[1480px] px-5 sm:px-6 lg:px-8 xl:px-12">
+        <div className="grid gap-12 md:grid-cols-12 md:gap-10 xl:gap-14">
+          <div className="flex flex-col items-start md:col-span-5 md:pr-6 xl:pr-8">
+            <p className="mb-5 mt-2 text-[11px] uppercase tracking-[0.32em] text-[#1A1A18]/46 sm:mb-6">
+              La Struttura
+            </p>
 
-        <div className="mt-10 sm:mt-14 lg:mt-20 grid gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-8 lg:items-stretch">
-          {/* Large image — 7 columns */}
-          <div className="lg:col-span-7 relative aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/about-1.jpg"
-              alt="Interni accoglienti della Pensiunea Victoria"
-              className="absolute inset-0 w-full h-full object-cover hover:scale-[1.03] transition-transform duration-1000"
+              alt="Esterno della Pensiunea Victoria immerso nel verde"
+              className="h-[540px] w-full rounded-[20px] object-cover object-top sm:h-[580px] md:h-[720px]"
             />
           </div>
 
-          {/* Text + second image — 5 columns */}
-          <div className="lg:col-span-5 flex flex-col">
-            <h2 className="font-serif text-[clamp(1.875rem,3.5vw,2.85rem)] leading-[1.15] lg:pt-12 xl:pt-20">
-              Un rifugio autentico
-              <br className="hidden lg:block" />{" "}
-              <span className="italic">nella natura</span>
-              <br className="hidden lg:block" /> della Transilvania
-            </h2>
+          <div className="md:col-span-7 md:pl-4 md:pt-8 xl:pl-8">
+            <div className="flex flex-col md:h-[720px] md:justify-between">
+              <h2 className="max-w-[520px] font-serif text-[clamp(2.3rem,4.7vw,4.75rem)] leading-[1.1] tracking-[-0.04em] text-[#171815]">
+                Un soggiorno tra natura, quiete e montagne nel cuore della
+                Transilvania
+              </h2>
 
-            <div className="mt-6 sm:mt-10 space-y-5 sm:space-y-6">
-              <p className="text-[15px] leading-[1.95] text-[#1A1A18]/70 lg:text-base">
-                Situata a Sâmbăta de Sus, ai piedi dei Monti Făgăraș, Pensiunea
-                Victoria è una pensione in Romania pensata per chi cerca il
-                piacere della semplicità. Lontano dal turismo di massa, offriamo
-                un soggiorno immerso nella natura della Transilvania, tra boschi,
-                torrenti e vette che si perdono nel cielo.
-              </p>
-              <p className="text-[15px] leading-[1.95] text-[#1A1A18]/70 lg:text-base">
-                Qui il ritmo rallenta. Le mattine iniziano con l&apos;aria
-                fresca delle montagne, i pomeriggi si trascorrono esplorando
-                sentieri e monasteri, e le sere si chiudono in un silenzio che
-                solo la natura sa regalare.
-              </p>
-            </div>
-
-            {/* Second image — fills remaining height, aligns with left image bottom */}
-            <div className="mt-8 sm:mt-12 relative aspect-[4/3] sm:aspect-[3/4] lg:aspect-auto lg:flex-1 lg:min-h-[280px] overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/storia-new.jpg"
-                alt="Panorama montano da Sâmbăta de Sus"
-                className="absolute inset-0 w-full h-full object-cover object-[center_75%] hover:scale-[1.03] transition-transform duration-1000"
-              />
+              <div className="mt-8 max-w-[560px] space-y-7 sm:space-y-8 md:mt-0">
+                <p className="text-[15px] leading-[2.08] text-[#1A1A18]/72 lg:text-[16px]">
+                  Pensiunea Victoria si trova a Sâmbăta de Sus, ai piedi dei
+                  Monti Făgăraș, in un paesaggio che invita naturalmente a
+                  rallentare. Qui l&apos;ospitalità ha il ritmo delle giornate in
+                  montagna: camere accoglienti, aria pulita e una quiete che
+                  accompagna ogni momento del soggiorno.
+                </p>
+                <p className="text-[15px] leading-[2.08] text-[#1A1A18]/72 lg:text-[16px]">
+                  È il punto di partenza ideale per esplorare i sentieri,
+                  visitare il Monastero Brâncoveanu e vivere la Transilvania più
+                  autentica, senza rinunciare al comfort essenziale di un luogo
+                  sobrio, curato e profondamente legato alla natura che lo
+                  circonda.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -577,9 +572,19 @@ function Footer() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <span className="font-serif text-lg tracking-[0.03em]">
-              Pensiunea Victoria
-            </span>
+            <a
+              href="/"
+              aria-label="Pensiunea Victoria"
+              className="inline-flex items-center py-1"
+            >
+              <Image
+                src="/logo.svg"
+                alt="Pensiunea Victoria"
+                width={756}
+                height={629}
+                className="h-10 w-auto brightness-0 saturate-100"
+              />
+            </a>
             <p className="mt-3 text-[13px] leading-[1.8] text-[#1A1A18]/40">
               Sâmbăta de Sus, Brașov
               <br />
@@ -666,7 +671,6 @@ function Footer() {
 export default function Home() {
   return (
     <>
-      <Navbar />
       <main>
         <Hero />
         <Story />
