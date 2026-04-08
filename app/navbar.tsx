@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-  { href: "#storia", label: "La Struttura" },
-  { href: "#camere", label: "Camere" },
-  { href: "#esperienze", label: "Esperienze" },
-  { href: "#contatti", label: "Contatti" },
+  { href: "/struttura", label: "La Struttura" },
+  { href: "/camere", label: "Camere" },
+  { href: "/esperienze", label: "Esperienze" },
+  { href: "/contatti", label: "Contatti" },
 ];
 
 export default function Navbar() {
@@ -47,12 +47,12 @@ export default function Navbar() {
             <ul className="flex items-center gap-8 xl:gap-10">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-[11px] font-light uppercase tracking-[0.3em] text-white/78 transition-colors hover:text-white"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -98,7 +98,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-full max-w-md flex-col">
           <div className="flex items-center justify-between">
             <span className="text-[10px] uppercase tracking-[0.32em] text-white/50">
-              Navigation
+              Menu
             </span>
             <button
               type="button"
@@ -106,7 +106,7 @@ export default function Navbar() {
               className="text-[11px] uppercase tracking-[0.28em] text-white/70"
               onClick={() => setOpen(false)}
             >
-              Close
+              Chiudi
             </button>
           </div>
 
@@ -114,13 +114,13 @@ export default function Navbar() {
             <ul className="space-y-6">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
                     className="font-serif text-[2rem] leading-none text-[#F5F0EA] transition-colors hover:text-white/70"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

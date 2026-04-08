@@ -1,28 +1,30 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "./navbar";
+import { siteContact } from "./site-data";
 
 /* ──────────────────────── SEO ──────────────────────── */
 
 export const metadata: Metadata = {
   title:
-    "Pensiunea Victoria — Hotel in Transilvania | Sâmbăta de Sus, Monti Făgăraș",
+    "Pensiunea Victoria | Hotel a Sâmbăta de Sus in Transilvania",
   description:
-    "Pensiunea Victoria: pensione immersa nella natura a Sâmbăta de Sus, ai piedi dei Monti Făgăraș. Camere confortevoli, natura e relax in Transilvania, Romania. A partire da 49€ a notte.",
+    "Pensiunea Victoria è un hotel a Sâmbăta de Sus, ai piedi dei Monti Făgăraș, ideale per chi cerca camere confortevoli, natura, relax e soggiorni vicino al Monastero Brâncoveanu in Transilvania.",
   keywords: [
-    "hotel in Transilvania",
-    "Sâmbăta de Sus",
-    "Monti Făgăraș",
-    "pensione in Romania",
-    "natura e relax",
-    "vacanza in Transilvania",
-    "Monastero Brâncoveanu",
-    "trekking Carpazi",
+    "hotel Sâmbăta de Sus",
+    "pensione Sâmbăta de Sus",
+    "dove dormire Sâmbăta de Sus",
+    "hotel Transilvania Romania",
+    "camere Sâmbăta de Sus",
+    "hotel Monti Făgăraș",
+    "hotel vicino Monastero Brâncoveanu",
+    "hotel per famiglie Transilvania",
   ],
   openGraph: {
-    title: "Pensiunea Victoria — Hotel in Transilvania",
+    title: "Pensiunea Victoria | Hotel a Sâmbăta de Sus",
     description:
-      "Natura, relax e avventura a Sâmbăta de Sus, ai piedi dei Monti Făgăraș. A partire da 49€ a notte.",
+      "Camere, natura e relax ai piedi dei Monti Făgăraș. Pensiunea Victoria è il punto di partenza ideale per scoprire Sâmbăta de Sus e la Transilvania.",
     type: "website",
   },
 };
@@ -77,14 +79,14 @@ function ArrowRight() {
 function Hero() {
   return (
     <section className="px-3 pb-6 pt-3 sm:px-5 sm:pb-8 sm:pt-5 lg:px-6 lg:pb-10 lg:pt-6">
-      <div className="mx-auto max-w-[1480px]">
+      <div className="mx-auto max-w-[1600px]">
         <div className="relative min-h-[88vh] overflow-hidden rounded-[28px] sm:rounded-[34px] lg:min-h-[92vh] lg:rounded-[40px]">
           <Navbar />
 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/hero.jpg"
-            alt="Vista panoramica della Pensiunea Victoria a Sâmbăta de Sus, Transilvania"
+            alt="Hotel Pensiunea Victoria a Sâmbăta de Sus, ai piedi dei Monti Făgăraș"
             className="absolute inset-0 h-full w-full object-cover"
           />
 
@@ -102,33 +104,34 @@ function Hero() {
                     className="h-px w-10 bg-[#F5F0EA]/34"
                   />
                   <span className="text-[10px] font-light uppercase tracking-[0.34em] text-[#F5F0EA]/72 sm:text-[11px]">
-                    Nature Stay in Transylvania
+                    Hotel a Sâmbăta de Sus
                   </span>
                 </div>
 
-                <h1 className="mt-6 max-w-[8.8ch] font-serif text-[clamp(3rem,8.2vw,7.4rem)] leading-[0.92] tracking-[-0.04em] text-[#F8F4EE] sm:max-w-[9.5ch] lg:mt-8">
-                  A mountain stay shaped by nature and quiet
+                <h1 className="mt-6 max-w-[10.2ch] font-serif text-[clamp(3rem,8.2vw,7.4rem)] leading-[0.92] tracking-[-0.04em] text-[#F8F4EE] sm:max-w-[10.8ch] lg:mt-8">
+                  Hotel a Sâmbăta de Sus tra natura, relax e Monti Făgăraș
                 </h1>
               </div>
 
               <div className="lg:col-span-5 xl:col-span-4 lg:justify-self-end">
                 <div className="max-w-md lg:ml-auto lg:text-left">
                   <p className="text-[14px] leading-[1.9] text-[#F5F0EA]/78 sm:text-[15px] lg:max-w-[24rem]">
-                    Pensiunea Victoria, a Sâmbăta de Sus, accoglie chi desidera
-                    vivere la Transilvania tra montagne, boschi quieti e giornate
-                    all&apos;aria aperta.
+                    Pensiunea Victoria è la scelta ideale se cerchi dove dormire
+                    a Sâmbăta de Sus: camere accoglienti, quiete, aria di
+                    montagna e una posizione comoda per esplorare i Monti
+                    Făgăraș e il Monastero Brâncoveanu.
                   </p>
 
                   <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-8 lg:justify-start">
-                    <a
-                      href="#camere"
+                    <Link
+                      href="/camere"
                       className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#F8F4EE] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.24em] text-[#171815] transition-all duration-300 hover:bg-white"
                     >
-                      Scopri le camere
+                      Scopri camere e prezzi
                       <span className="transition-transform duration-300 group-hover:translate-x-1">
                         <ArrowRight />
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -136,7 +139,7 @@ function Hero() {
 
             <div className="mt-10 flex items-center justify-between gap-6 border-t border-white/10 pt-5 text-[10px] uppercase tracking-[0.3em] text-[#F5F0EA]/48 sm:mt-12">
               <span>Sâmbăta de Sus</span>
-              <span className="hidden sm:inline">Romania</span>
+              <span className="hidden sm:inline">Brașov</span>
               <span>Monti Făgăraș</span>
             </div>
           </div>
@@ -153,42 +156,40 @@ function Hero() {
 function Story() {
   return (
     <section id="storia" className="bg-[#F5F0EA] pb-20 pt-8 sm:pb-24 sm:pt-14 lg:pb-24 lg:pt-20 xl:pb-28 xl:pt-20">
-      <div className="mx-auto max-w-[1480px] px-5 sm:px-6 lg:px-8 xl:px-12">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-10 xl:gap-14">
-          <div className="flex flex-col items-start md:col-span-5 md:pr-6 xl:pr-8">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6">
+        <div className="grid gap-12 md:grid-cols-12 md:gap-10 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] xl:gap-16">
+          <div className="flex flex-col items-start md:col-span-5 xl:col-span-1 md:pr-6 xl:pr-6">
             <p className="mb-5 mt-2 text-[11px] uppercase tracking-[0.32em] text-[#1A1A18]/46 sm:mb-6">
-              La Struttura
+              Dove dormire
             </p>
 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/about-1.jpg"
-              alt="Esterno della Pensiunea Victoria immerso nel verde"
+              alt="Esterno della pensione Pensiunea Victoria a Sâmbăta de Sus"
               className="h-[540px] w-full rounded-[20px] object-cover object-top sm:h-[580px] md:h-[720px]"
             />
           </div>
 
-          <div className="md:col-span-7 md:pl-4 md:pt-8 xl:pl-8">
-            <div className="flex flex-col md:h-[720px] md:justify-between">
-              <h2 className="max-w-[520px] font-serif text-[clamp(2.3rem,4.7vw,4.75rem)] leading-[1.1] tracking-[-0.04em] text-[#171815]">
-                Un soggiorno tra natura, quiete e montagne nel cuore della
-                Transilvania
+          <div className="md:col-span-7 xl:col-span-1 md:pl-4 md:pt-8 xl:pl-2">
+            <div className="flex max-w-[720px] flex-col md:min-h-[720px] md:justify-center md:gap-10 lg:gap-12">
+              <h2 className="max-w-[680px] text-balance font-serif text-[clamp(2.3rem,4.4vw,4.9rem)] leading-[1.02] tracking-[-0.045em] text-[#171815]">
+                Dove dormire a Sâmbăta de Sus per vivere la Transilvania
+                autentica
               </h2>
 
-              <div className="mt-8 max-w-[560px] space-y-7 sm:space-y-8 md:mt-0">
+              <div className="mt-8 max-w-[620px] space-y-7 sm:space-y-8 md:mt-0">
                 <p className="text-[15px] leading-[2.08] text-[#1A1A18]/72 lg:text-[16px]">
-                  Pensiunea Victoria si trova a Sâmbăta de Sus, ai piedi dei
-                  Monti Făgăraș, in un paesaggio che invita naturalmente a
-                  rallentare. Qui l&apos;ospitalità ha il ritmo delle giornate in
-                  montagna: camere accoglienti, aria pulita e una quiete che
-                  accompagna ogni momento del soggiorno.
+                  Pensiunea Victoria è una pensione a Sâmbăta de Sus immersa nel
+                  verde, ai piedi dei Monti Făgăraș. Qui trovi camere comode,
+                  atmosfera tranquilla e un ritmo lento perfetto per un weekend
+                  in Transilvania o per una vacanza più lunga nella natura.
                 </p>
                 <p className="text-[15px] leading-[2.08] text-[#1A1A18]/72 lg:text-[16px]">
-                  È il punto di partenza ideale per esplorare i sentieri,
-                  visitare il Monastero Brâncoveanu e vivere la Transilvania più
-                  autentica, senza rinunciare al comfort essenziale di un luogo
-                  sobrio, curato e profondamente legato alla natura che lo
-                  circonda.
+                  La struttura è in una posizione strategica per chi vuole
+                  visitare il Monastero Brâncoveanu, partire per i sentieri di
+                  Valea Sâmbetei e scoprire i paesaggi più belli della zona. È
+                  la base ideale per coppie, famiglie e viaggiatori attivi.
                 </p>
               </div>
             </div>
@@ -206,30 +207,30 @@ function Story() {
 const uspItems = [
   {
     num: "01",
-    title: "Vista sulle montagne",
-    text: "Ogni finestra è un quadro: i Monti Făgăraș si stagliano all\u2019orizzonte, regalando un panorama che cambia con la luce del giorno e delle stagioni.",
+    title: "Hotel vicino ai Monti Făgăraș",
+    text: "Soggiornare da noi significa dormire a Sâmbăta de Sus con vista sulle montagne e avere i principali percorsi escursionistici a breve distanza.",
   },
   {
     num: "02",
-    title: "Natura e silenzio",
-    text: "Nessun rumore di fondo, solo il vento tra gli alberi e il suono dell\u2019acqua. Un silenzio rigenerante che è il vero lusso della vostra vacanza.",
+    title: "Relax in mezzo alla natura",
+    text: "Silenzio, aria pulita e spazi luminosi rendono Pensiunea Victoria una pensione in Transilvania perfetta per chi cerca riposo e benessere.",
   },
   {
     num: "03",
-    title: "Posizione strategica",
-    text: "A pochi minuti dal Monastero Brâncoveanu e dai principali sentieri dei Făgăraș: la base ideale per escursioni, visite culturali e avventure outdoor.",
+    title: "Vicino al Monastero Brâncoveanu",
+    text: "La posizione della struttura è ideale per visitare uno dei luoghi più conosciuti di Sâmbăta de Sus e organizzare facilmente escursioni nei dintorni.",
   },
 ];
 
 function USP() {
   return (
     <section className="bg-[#1A1A18] text-[#F5F0EA] py-16 sm:py-28 lg:py-40">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6">
         <SectionLabel light>Perché sceglierci</SectionLabel>
 
         <h2 className="mt-8 font-serif text-[clamp(1.875rem,3.5vw,2.85rem)] leading-[1.15] max-w-xl">
-          Tre buoni motivi
-          <br className="hidden sm:block" /> per soggiornare da noi
+          Perché scegliere il nostro
+          <br className="hidden sm:block" /> hotel a Sâmbăta de Sus
         </h2>
 
         <div className="mt-16 lg:mt-24">
@@ -268,30 +269,31 @@ function Rooms() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/camera.jpg"
-          alt="Camera accogliente della Pensiunea Victoria con vista montagna"
+          alt="Camera della Pensiunea Victoria a Sâmbăta de Sus"
           className="absolute inset-0 w-full h-full object-cover"
         />
       </div>
 
       {/* Text */}
       <div className="flex flex-col justify-center px-5 py-14 sm:px-6 sm:py-20 lg:px-16 xl:px-24 lg:py-28">
-        <SectionLabel>Le Camere</SectionLabel>
+        <SectionLabel>Camere a Sâmbăta de Sus</SectionLabel>
 
         <h2 className="mt-8 font-serif text-[clamp(1.875rem,3.5vw,2.85rem)] leading-[1.15]">
-          Comfort essenziale,
-          <br /> atmosfera <span className="italic">rilassante</span>
+          Camere doppie e triple
+          <br /> tra comfort e <span className="italic">quiete</span>
         </h2>
 
         <div className="mt-8 space-y-5 max-w-md">
           <p className="text-[15px] leading-[1.95] text-[#1A1A18]/70 lg:text-base">
-            La nostra pensione in Transilvania dispone di 8 camere doppie e 2
-            camere triple, tutte arredate con cura per garantire un soggiorno
-            confortevole. Niente eccessi: solo quello che serve per sentirsi a
-            casa, con la montagna fuori dalla finestra.
+            Se stai cercando un hotel a Sâmbăta de Sus con camere doppie e
+            triple, Pensiunea Victoria offre ambienti luminosi, essenziali e
+            curati, pensati per chi vuole dormire bene dopo una giornata tra
+            natura e borghi della Transilvania.
           </p>
           <p className="text-[15px] leading-[1.95] text-[#1A1A18]/70 lg:text-base">
-            Lenzuola fresche, luce naturale, silenzio. Il riposo che meritate
-            dopo una giornata tra i sentieri dei Monti Făgăraș.
+            Ogni camera è pensata per un soggiorno rilassante ai piedi dei
+            Monti Făgăraș, con un&apos;atmosfera semplice, calda e adatta sia a
+            coppie sia a famiglie.
           </p>
         </div>
 
@@ -304,15 +306,15 @@ function Rooms() {
           </span>
         </div>
 
-        <a
-          href="#contatti"
+        <Link
+          href="/camere"
           className="group mt-10 inline-flex items-center gap-3 border-b border-[#1A1A18]/25 pb-2.5 text-[12px] tracking-[0.2em] uppercase w-fit hover:border-[#1A1A18] transition-colors"
         >
-          Prenota una camera
+          Scopri camere e prezzi
           <span className="transition-transform group-hover:translate-x-1">
             <ArrowRight />
           </span>
-        </a>
+        </Link>
       </div>
     </section>
   );
@@ -326,17 +328,36 @@ const experiences = [
   {
     src: "/esperienza-1.jpg",
     title: "Trekking nei Monti Făgăraș",
-    text: "Sentieri per ogni livello, dalle passeggiate nei boschi alle vette più alte dei Carpazi meridionali.",
+    text: "Da Sâmbăta de Sus puoi raggiungere alcuni dei sentieri più amati della zona, ideali per passeggiate, escursioni e giornate panoramiche in montagna.",
   },
   {
     src: "/esperienza-2.jpg",
     title: "Monastero Brâncoveanu",
-    text: "Uno dei gioielli architettonici più importanti della Romania, a pochi minuti dalla pensione.",
+    text: "Una delle visite più richieste da chi cerca cosa vedere a Sâmbăta de Sus: storia, spiritualità e architettura immersi nel verde.",
   },
   {
     src: "/esperienza-3.jpg",
-    title: "Avventure outdoor",
-    text: "Mountain bike, cavallo, pesca, sci: attività per ogni stagione nella zona di Sâmbăta de Sus.",
+    title: "Attività outdoor in Transilvania",
+    text: "Mountain bike, passeggiate, gite nei villaggi e attività stagionali rendono questa zona perfetta per una vacanza attiva in Romania.",
+  },
+];
+
+const kidsAreaItems = [
+  {
+    src: "/family/pool.webp",
+    title: "Piscina esterna",
+    text: "Perfetta per le giornate calde, offre un momento di relax alle famiglie che scelgono la nostra pensione in Transilvania.",
+    large: true,
+  },
+  {
+    src: "/family/park.webp",
+    title: "Parco giochi",
+    text: "Uno spazio all'aperto pensato per i bambini, ideale per giocare in sicurezza durante il soggiorno.",
+  },
+  {
+    src: "/family/field.webp",
+    title: "Campo da calcio",
+    text: "Un'area ampia dove muoversi, giocare e trascorrere il tempo libero con vista sulla natura di Sâmbăta de Sus.",
   },
 ];
 
@@ -383,11 +404,11 @@ function ExperienceCard({
 function Experiences() {
   return (
     <section id="esperienze" className="py-16 sm:py-28 lg:py-44 bg-[#EBE6DD]">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6">
         {/* Header */}
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-20 mb-10 sm:mb-16 lg:mb-24">
           <div>
-            <SectionLabel>Esperienze</SectionLabel>
+            <SectionLabel>Cosa fare</SectionLabel>
             <h2 className="mt-8 font-serif text-[clamp(1.875rem,3.5vw,2.85rem)] leading-[1.15]">
               Cosa fare a Sâmbăta
               <br className="hidden lg:block" /> de Sus e{" "}
@@ -396,10 +417,10 @@ function Experiences() {
           </div>
           <div className="lg:flex lg:items-end lg:pb-1">
             <p className="text-[15px] leading-[1.95] text-[#1A1A18]/65 lg:text-base max-w-md">
-              La Transilvania è un territorio da esplorare: trekking in alta
-              quota, monasteri secolari, villaggi autentici e paesaggi che
-              tolgono il fiato. Pensiunea Victoria è il punto di partenza
-              perfetto.
+              Soggiornare da Pensiunea Victoria significa avere vicino trekking
+              nei Monti Făgăraș, il Monastero Brâncoveanu e tante esperienze
+              outdoor. È una base comoda per chi vuole unire relax, natura e
+              scoperta della Transilvania.
             </p>
           </div>
         </div>
@@ -420,6 +441,66 @@ function Experiences() {
   );
 }
 
+function KidsArea() {
+  return (
+    <section className="bg-[#F5F0EA] py-16 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6">
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <div>
+            <div className="flex items-start gap-4">
+              <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[#4A5D3A]" />
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.3em] text-[#1A1A18]/42">
+                  Hotel per famiglie
+                </p>
+                <h2 className="mt-5 max-w-[13ch] font-serif text-[clamp(2rem,4.8vw,4.35rem)] leading-[0.98] tracking-[-0.05em] text-[#171815]">
+                  Pensione a Sâmbăta de Sus con piscina e area bambini
+                </h2>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:pt-3">
+            <p className="max-w-[32rem] text-[15px] leading-[1.95] text-[#1A1A18]/66 lg:text-[16px]">
+              Chi cerca un hotel per famiglie a Sâmbăta de Sus trova anche
+              spazi dedicati ai più piccoli. Piscina esterna, parco giochi e
+              campo da calcio aiutano a vivere la vacanza in Transilvania con
+              più libertà, comfort e tempo all&apos;aria aperta.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-4 md:grid-cols-[1.65fr_0.9fr_0.9fr] lg:mt-16 lg:gap-5">
+          {kidsAreaItems.map((item) => (
+            <article
+              key={item.title}
+              className={`group relative overflow-hidden rounded-[24px] bg-[#EAE3D8] ${
+                item.large ? "min-h-[420px] lg:min-h-[520px]" : "min-h-[420px] lg:min-h-[520px]"
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.src}
+                alt={item.title}
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,19,16,0.04),rgba(18,19,16,0.5)_100%)]" />
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-7">
+                <h3 className="font-serif text-[1.5rem] leading-none text-[#F5F0EA] lg:text-[1.8rem]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 max-w-[28ch] text-[13px] leading-[1.8] text-[#F5F0EA]/78 lg:text-[14px]">
+                  {item.text}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    TARGET
    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
@@ -427,28 +508,28 @@ function Experiences() {
 const targets = [
   {
     label: "Coppie",
-    text: "Un rifugio romantico dove rallentare insieme, tra passeggiate nei boschi e serate silenziose sotto le stelle della Transilvania.",
+    text: "Perfetto per chi desidera un weekend romantico in Transilvania, tra natura, silenzio e passeggiate ai piedi dei Monti Făgăraș.",
   },
   {
     label: "Famiglie",
-    text: "Spazi comodi e natura ovunque: i bambini scoprono il fascino della montagna, i genitori ritrovano il piacere del tempo lento.",
+    text: "Una soluzione comoda per chi cerca una pensione con spazi all'aperto, camere accoglienti e servizi adatti a una vacanza con bambini.",
   },
   {
     label: "Viaggiatori attivi",
-    text: "Trekking, mountain bike, visite culturali: la vostra base operativa ai piedi dei Monti Făgăraș, pronti a partire ogni mattina.",
+    text: "Ideale per chi vuole dormire vicino ai sentieri, organizzare trekking nei Monti Făgăraș e visitare Sâmbăta de Sus e dintorni.",
   },
 ];
 
 function TargetSection() {
   return (
     <section className="py-16 sm:py-28 lg:py-40">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6">
         <div className="lg:grid lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4 lg:sticky lg:top-32 self-start mb-14 lg:mb-0">
             <SectionLabel>Ideale per</SectionLabel>
             <h2 className="mt-8 font-serif text-[clamp(1.875rem,3.5vw,2.85rem)] leading-[1.15]">
-              Per chi è <span className="italic">pensata</span>
-              <br className="hidden lg:block" /> la nostra pensione
+              A chi si rivolge il nostro
+              <br className="hidden lg:block" /> hotel a <span className="italic">Sâmbăta de Sus</span>
             </h2>
           </div>
 
@@ -484,28 +565,29 @@ function CTABooking() {
       id="contatti"
       className="bg-gradient-to-br from-[#1A1A18] via-[#1F211A] to-[#1A1A18] text-[#F5F0EA] py-20 sm:py-32 lg:py-44"
     >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12 text-center">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6 text-center">
         <div className="flex items-center justify-center gap-4 mb-10">
           <div aria-hidden="true" className="h-px w-8 bg-[#F5F0EA]/15" />
           <span className="text-[11px] tracking-[0.35em] uppercase text-[#F5F0EA]/30 font-light">
-            Prenota il tuo soggiorno
+            Prenota a Sâmbăta de Sus
           </span>
           <div aria-hidden="true" className="h-px w-8 bg-[#F5F0EA]/15" />
         </div>
 
         <h2 className="font-serif text-[clamp(2rem,5vw,3.75rem)] leading-[1.1] max-w-2xl mx-auto">
-          Il tuo rifugio in
-          <br /> <span className="italic">Transilvania</span> ti aspetta
+          Prenota il tuo soggiorno
+          <br /> a <span className="italic">Sâmbăta de Sus</span>
         </h2>
 
         <p className="mt-8 text-[15px] leading-[1.9] text-[#F5F0EA]/50 max-w-lg mx-auto lg:text-base">
-          Contattaci direttamente per prenotare la tua camera. A partire da 49€
-          a notte, con tutta la bellezza di Sâmbăta de Sus.
+          Contattaci per disponibilità, camere e prezzi di Pensiunea Victoria.
+          Se cerchi dove dormire vicino ai Monti Făgăraș, ti aiutiamo a
+          organizzare un soggiorno semplice, comodo e autentico.
         </p>
 
         <div className="mt-10 sm:mt-14 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-5">
           <a
-            href="tel:+40000000000"
+            href={siteContact.phoneHref}
             className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-[#F5F0EA] text-[#1A1A18] px-6 py-3.5 sm:px-8 sm:py-4 text-[12px] tracking-[0.2em] uppercase font-medium hover:bg-white transition-colors"
           >
             <svg
@@ -522,7 +604,7 @@ function CTABooking() {
             Chiama
           </a>
           <a
-            href="mailto:contact@pensiuneavictoria.ro"
+            href={siteContact.emailHref}
             className="inline-flex items-center justify-center gap-3 w-full sm:w-auto border border-[#F5F0EA]/20 text-[#F5F0EA] px-6 py-3.5 sm:px-8 sm:py-4 text-[12px] tracking-[0.2em] uppercase font-light hover:bg-[#F5F0EA]/5 transition-colors"
           >
             <svg
@@ -540,7 +622,7 @@ function CTABooking() {
             Email
           </a>
           <a
-            href="https://wa.me/40000000000"
+            href={siteContact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-[#4A5D3A] text-[#F5F0EA] px-6 py-3.5 sm:px-8 sm:py-4 text-[12px] tracking-[0.2em] uppercase font-light hover:bg-[#3d4e30] transition-colors"
@@ -569,10 +651,10 @@ function CTABooking() {
 function Footer() {
   return (
     <footer className="py-12 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-12">
+      <div className="mx-auto max-w-[1600px] px-3 sm:px-5 lg:px-6">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <a
+            <Link
               href="/"
               aria-label="Pensiunea Victoria"
               className="inline-flex items-center py-1"
@@ -584,35 +666,35 @@ function Footer() {
                 height={629}
                 className="h-10 w-auto brightness-0 saturate-100"
               />
-            </a>
+            </Link>
             <p className="mt-3 text-[13px] leading-[1.8] text-[#1A1A18]/40">
-              Sâmbăta de Sus, Brașov
+              Hotel e pensione a Sâmbăta de Sus
               <br />
-              Transilvania, Romania
+              Brașov, ai piedi dei Monti Făgăraș
             </p>
           </div>
 
           <nav className="lg:col-span-2" aria-label="Link rapidi">
             <ul className="space-y-2.5 text-[13px] text-[#1A1A18]/45">
               <li>
-                <a href="#storia" className="hover:text-[#1A1A18] transition-colors">
+                <Link href="/struttura" className="hover:text-[#1A1A18] transition-colors">
                   La Struttura
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#camere" className="hover:text-[#1A1A18] transition-colors">
+                <Link href="/camere" className="hover:text-[#1A1A18] transition-colors">
                   Camere
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#esperienze" className="hover:text-[#1A1A18] transition-colors">
+                <Link href="/esperienze" className="hover:text-[#1A1A18] transition-colors">
                   Esperienze
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contatti" className="hover:text-[#1A1A18] transition-colors">
+                <Link href="/contatti" className="hover:text-[#1A1A18] transition-colors">
                   Contatti
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -620,21 +702,21 @@ function Footer() {
           <div className="lg:col-span-3">
             <ul className="space-y-2.5 text-[13px] text-[#1A1A18]/45">
               <li>
-                <a href="tel:+40000000000" className="hover:text-[#1A1A18] transition-colors">
-                  +40 000 000 000
+                <a href={siteContact.phoneHref} className="hover:text-[#1A1A18] transition-colors">
+                  {siteContact.phoneDisplay}
                 </a>
               </li>
               <li>
                 <a
-                  href="mailto:contact@pensiuneavictoria.ro"
+                  href={siteContact.emailHref}
                   className="hover:text-[#1A1A18] transition-colors"
                 >
-                  contact@pensiuneavictoria.ro
+                  {siteContact.email}
                 </a>
               </li>
               <li>
                 <a
-                  href="https://wa.me/40000000000"
+                  href={siteContact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#1A1A18] transition-colors"
@@ -677,6 +759,7 @@ export default function Home() {
         <USP />
         <Rooms />
         <Experiences />
+        <KidsArea />
         <TargetSection />
         <CTABooking />
       </main>
